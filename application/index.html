@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <script>
+    (function () {
+      var path = window.location.pathname;
+      var lastSlash = path.lastIndexOf('/');
+      if (lastSlash >= 0) {
+        path = path.substring(0, lastSlash + 1);
+      } else {
+        path = '/';
+      }
+      var base = document.createElement('base');
+      base.href = path;
+      document.head.appendChild(base);
+    })();
+  </script>
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="AiA — هوشمندتر از همیشه. فراتر از یک چت‌بات ساده.">
+  <meta name="theme-color" content="#0F1623">
+
+  <link rel="icon" type="image/png" href="../favicon.png">
+  <title>AiA | آیا</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="application.css">
+  <link rel="preload" href="../flutter_bootstrap.js" as="script">
+
+  <script src="markets-config.js"></script>
+  <script src="market-dialog.js"></script>
+  <script src="application.js" defer></script>
+</head>
+
+<body>
+
+  <!-- Initial splash: shown 1–2s while localStorage is read -->
+  <div id="splash" aria-live="polite" aria-busy="true">
+    <div class="splash-logo-wrap">
+      <img id="splash-logo" class="splash-logo" src="assets/mobile_logo_light.svg" alt="AiA" width="120" height="120">
+    </div>
+    <div class="splash-loader-wrap">
+      <div class="splash-loader" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <!-- Landing page -->
+  <div id="application-landing" class="hidden" aria-hidden="true">
+    <header class="landing-header">
+      <div class="landing-header__slot landing-header__slot--start">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="تغییر تم" aria-pressed="true">
+          <span class="theme-toggle__track">
+            <span class="theme-toggle__thumb" aria-hidden="true">
+              <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+              </svg>
+              <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path
+                  d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41">
+                </path>
+              </svg>
+            </span>
+          </span>
+        </button>
+      </div>
+
+      <div class="landing-header__slot landing-header__slot--center">
+        <a class="landing-brand landing-brand--mobile" href="./" aria-label="AiA">
+          <img id="mobile-logo" class="landing-brand__image landing-brand__image--mobile"
+            src="assets/mobile_logo_dark.svg" alt="AiA | آیا" width="120" height="123">
+        </a>
+        <a class="landing-brand landing-brand--desktop" href="./" aria-label="AiA">
+          <img id="desktop-logo" class="landing-brand__image landing-brand__image--desktop"
+            src="assets/desktop_logo_dark.svg" alt="AiA | آیا" width="200" height="53">
+        </a>
+      </div>
+
+    </header>
+
+    <main class="landing-main">
+      <div class="landing-content">
+        <div class="landing-illustration" aria-hidden="true">
+          <img id="illustration" src="assets/illustration_dark.svg" alt="" width="538" height="603" loading="eager"
+            decoding="async">
+        </div>
+
+        <div class="landing-side">
+          <section class="landing-copy">
+            <h1>هوشمندتر از همیشه!</h1>
+            <p class="landing-copy__line">AiA فراتر از یک چت‌بات ساده.</p>
+            <p class="landing-copy__line">ایده بگیرید، کد بزنید و سریع‌تر رشد کنید.</p>
+          </section>
+
+          <div class="landing-actions">
+            <button id="install-app-btn" class="btn btn--primary" type="button">
+              نصب اپلیکیشن AiA
+            </button>
+            <button id="enter-web-btn" class="btn btn--outline" type="button">
+              ورود به نسخه وب
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="market-dialog" class="market-dialog hidden" role="dialog" aria-modal="true"
+    aria-labelledby="market-dialog-title" aria-hidden="true">
+    <div class="market-dialog__backdrop" tabindex="-1"></div>
+    <div class="market-dialog__panel" role="document">
+      <button type="button" class="market-dialog__close" aria-label="بستن">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M18 6L6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+      <h2 id="market-dialog-title" class="market-dialog__title">انتخاب مارکت</h2>
+      <p class="market-dialog__subtitle">نسخه مناسب دستگاه خود را انتخاب کنید</p>
+      <div id="market-dialog-tabs" class="market-dialog__tabs hidden" role="tablist" aria-label="پلتفرم"></div>
+      <div id="market-dialog-list" class="market-dialog__list"></div>
+    </div>
+  </div>
+
+</body>
+
+</html>
